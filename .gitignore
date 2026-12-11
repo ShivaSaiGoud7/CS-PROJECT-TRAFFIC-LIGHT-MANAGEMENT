@@ -1,0 +1,7 @@
+# CS+ build products
+DefaultBuild/
+*.obj
+*.abs
+*.mot
+*.map
+*.lst

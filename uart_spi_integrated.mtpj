@@ -515,7 +515,7 @@
     <Instance Guid="6bb7060d-7e24-4135-bd9b-7db166417523">
       <AsmOptionI-DefaultValue />
       <BuildMode-DefaultValue>DefaultBuild</BuildMode-DefaultValue>
-      <COptionOsize-DefaultValue>Default</COptionOsize-DefaultValue>
+      <COptionOsize-DefaultValue>Lite</COptionOsize-DefaultValue>
       <GeneralOptionCpu-DefaultValue>S3</GeneralOptionCpu-DefaultValue>
       <GeneralOptionDspAsmFolder-DefaultValue />
       <GeneralOptionErrorFile-DefaultValue>False</GeneralOptionErrorFile-DefaultValue>
@@ -717,7 +717,7 @@ src\smc_gen\Config_CSI11
       <COptionMemoryModel-0>Auto</COptionMemoryModel-0>
       <COptionMisra-0>Misra2012</COptionMisra-0>
       <COptionOenhance-0>False</COptionOenhance-0>
-      <COptionOsize-0>Default</COptionOsize-0>
+      <COptionOsize-0>Lite</COptionOsize-0>
       <COptionPrnPath-0>False</COptionPrnPath-0>
       <COptionStackProtector-0>None</COptionStackProtector-0>
       <COptionAsmPathValue-0>%BuildModeName%</COptionAsmPathValue-0>
