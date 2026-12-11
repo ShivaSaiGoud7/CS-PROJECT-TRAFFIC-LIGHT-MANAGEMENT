@@ -164,7 +164,7 @@ void trafficSequence(void)
    CRC-CCITT helper functions
    CRC = 0x1021
    ----------------------------------------------------------- */
-uint16_t crc16_ccitt(uint8_t *data, uint8_t length)
+uint16_t crc16_ccitt(const volatile uint8_t *data, uint8_t length)
 {
     uint16_t crc = 0xFFFFu;
     uint8_t i;
@@ -337,17 +337,11 @@ void processCommand(uint8_t cmd)
 void UART2_Receive_ISR(uint8_t rxByte)
 {
     static uint8_t inFrame = 0;
-    static uint8_t frameLength = 0;
-    static uint8_t crcHi = 0;
-    static uint8_t crcLo = 0;
 
     if (rxByte == SOF)
     {
         rxIndex = 0;
         inFrame = 1;
-        frameLength = 0;
-        crcHi = 0;
-        crcLo = 0;
         return;
     }
 
@@ -367,11 +361,11 @@ void UART2_Receive_ISR(uint8_t rxByte)
 
     if (rxByte == EOF)
     {
-        if (rxIndex >= 6u)
+        if (rxIndex == 6u)
         {
-            uint8_t packetAddr = rxBuffer[1];
-            uint8_t packetCmd = rxBuffer[2];
-            uint8_t packetLen = rxBuffer[3];
+            uint8_t packetAddr = rxBuffer[0];
+            uint8_t packetCmd = rxBuffer[1];
+            uint8_t packetLen = rxBuffer[2];
             uint16_t crcReceived;
             uint16_t crcCalc;
 
@@ -382,7 +376,7 @@ void UART2_Receive_ISR(uint8_t rxByte)
                     crcReceived = (uint16_t)((uint16_t)rxBuffer[rxIndex - 3] << 8) |
                                   (uint16_t)rxBuffer[rxIndex - 2];
 
-                    crcCalc = crc16_ccitt(&rxBuffer[1], (uint8_t)(rxIndex - 4));
+                    crcCalc = crc16_ccitt(rxBuffer, (uint8_t)(rxIndex - 3));
 
                     if (crcReceived == crcCalc)
                     {
