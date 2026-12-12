@@ -1,11 +1,12 @@
 /* ===========================================================
    main.c
-   1 Pole - 4 Lamps
-   RS485 UART interrupt-driven control with packet protocol
+   1-pole, 1-lamp blink test
+   Lamp 1 is driven on P0.0; the other control functions remain unused.
    =========================================================== */
 
 #include "r_cg_macrodriver.h"
 #include "r_cg_userdefine.h"
+#include "Config_PORT.h"
 #include "Config_UART2.h"
 
 /* -----------------------------------------------------------
@@ -414,21 +415,15 @@ void handlePacket(void)
    ----------------------------------------------------------- */
 void main(void)
 {
-    EI();
-
-    allLampsOff();
-
-    R_Config_UART2_Create();
-    delay_ms(1000);
-
-    while (e == 0)
-    {
-        R_Config_UART2_Start();
-    }
-    e = 0;
+    R_Config_PORT_Create();
+    setLamp(1u, 0u);
 
     while (1U)
     {
-        handlePacket();
+        setLamp(1u, 1u);
+        delay_ms(1000u);
+
+        setLamp(1u, 0u);
+        delay_ms(1000u);
     }
 }
