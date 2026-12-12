@@ -3,25 +3,19 @@
 This project is configured for Renesas **RL78/R7F100GAJ** and **CS+ V8.13**
 with the Smart Configurator.
 
-## Required setup
+The current `main()` is a one-lamp hardware test: it blinks lamp 1 on P0.0 once
+per second. The other traffic-control and RS-485 routines remain in `main.c`,
+but are not started by this test entry point.
 
-The repository does not contain generated `src\smc_gen` files. Before building,
-open `uart_spi_integrated.mtpj` in CS+, open the Smart Configurator, and generate
-code.
+## Build
 
-The generated project must contain:
+The generated Smart Configurator sources are included in `src\smc_gen`. Open
+`uart_spi_integrated.mtpj` in CS+ and run **Project > Clean**, then **Project >
+Rebuild**.
 
-```text
-src\smc_gen\Config_CSI11\
-src\smc_gen\Config_PORT\
-src\smc_gen\Config_UART2\
-src\smc_gen\general\
-src\smc_gen\r_bsp\
-src\smc_gen\r_config\
-src\smc_gen\r_pincfg\
-```
-
-Then select **Project > Clean** and **Project > Rebuild**.
+If you change peripheral or pin settings, regenerate the code from
+`uart_spi_integrated.scfg` in Smart Configurator and include the updated
+`src\smc_gen` files.
 
 ## Build warnings
 
@@ -29,7 +23,9 @@ The CC-RL optimization setting has been changed from `-Odefault` to `-Olite`
 to avoid warning `W0511187` on compiler evaluations whose `-Odefault` license
 period has expired.
 
-If an error still reports an input file under `src\smc_gen` as missing, the
-Smart Configurator code has not been generated or was generated into another
-project folder. Reopen `uart_spi_integrated.scfg` and regenerate code into this
-project.
+If CS+ reports a missing file under `src\smc_gen`, verify that the folder is
+beside `uart_spi_integrated.mtpj` and that the project was opened from its
+repository directory.
+
+Connect P0.0 to an appropriate current-limited LED or external lamp driver;
+do not connect a traffic lamp directly to the MCU pin.
